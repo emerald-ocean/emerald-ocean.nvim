@@ -26,6 +26,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 ## Supported
 
 - Tree-sitter captures, including white struct field declarations in Go
+- Inside strings and comments: JSON in JavaScript and TypeScript strings, format verbs (`%s`), route placeholders (`/:id`, `/$id`, `/$(id)`, `/{id}`) in JavaScript, TypeScript and Go, Go struct tag quotes, and JSDoc tags. JSON, format verbs and JSDoc need their parsers (`:TSInstall json printf jsdoc`)
 - LSP semantic tokens
 - Diagnostics
 - [blink.cmp](https://github.com/saghen/blink.cmp)

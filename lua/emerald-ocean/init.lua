@@ -33,6 +33,8 @@ function M.load()
   for i, color in ipairs(terminal) do
     vim.g["terminal_color_" .. (i - 1)] = color
   end
+
+  require("emerald-ocean.strings").setup()
 end
 
 return M

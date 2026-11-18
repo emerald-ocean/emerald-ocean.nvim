@@ -36,3 +36,42 @@
     "var"
   ] @keyword.declaration
   (#set! priority 105))
+
+((identifier) @variable
+  (#any-of? @variable "console" "document" "window")
+  (#set! priority 105))
+
+(import_clause
+  (identifier) @variable.import
+  (#set! priority 105))
+
+(import_specifier
+  [
+    name: (identifier)
+    alias: (identifier)
+  ] @variable.import
+  (#set! priority 105))
+
+(namespace_import
+  (identifier) @variable.import
+  (#set! priority 105))
+
+(meta_property
+  "meta" @variable.member
+  (#set! priority 105))
+
+(meta_property
+  "target" @function
+  (#set! priority 105))
+
+(import_specifier
+  name: (string
+    [
+      "\""
+      "'"
+    ] @string)
+  (#set! priority 106))
+
+(namespace_export
+  (identifier) @variable
+  (#set! priority 105))
