@@ -79,7 +79,7 @@ end
 
 local function syntax(p)
   return {
-    Comment = { fg = p.foam2, italic = true },
+    Comment = { fg = p.lagoon3, italic = true },
     Constant = { fg = p.foam5 },
     String = { fg = p.biolume4 },
     Character = { fg = p.biolume4 },
@@ -108,7 +108,7 @@ local function syntax(p)
     SpecialChar = { fg = p.emerald4 },
     Tag = { fg = p.lagoon4 },
     Delimiter = { fg = p.foam3 },
-    SpecialComment = { fg = p.foam2, italic = true },
+    SpecialComment = { fg = p.lagoon3, italic = true },
     Debug = { fg = p.reef4 },
     Underlined = { underline = true },
     Error = { fg = p.reef3 },
@@ -144,7 +144,7 @@ local function treesitter(p)
     ["@label"] = { fg = p.emerald4 },
 
     ["@string"] = { fg = p.biolume4 },
-    ["@string.documentation"] = { fg = p.foam2, italic = true },
+    ["@string.documentation"] = { fg = p.lagoon3, italic = true },
     ["@string.regexp"] = { fg = p.biolume4 },
     ["@string.escape"] = { fg = p.emerald4 },
     ["@string.quote"] = { fg = p.foam5 },
@@ -190,8 +190,8 @@ local function treesitter(p)
     ["@punctuation.bracket"] = { fg = p.foam3 },
     ["@punctuation.special"] = { fg = p.foam3 },
 
-    ["@comment"] = { fg = p.foam2, italic = true },
-    ["@comment.documentation"] = { fg = p.foam2, italic = true },
+    ["@comment"] = { fg = p.lagoon3, italic = true },
+    ["@comment.documentation"] = { fg = p.lagoon3, italic = true },
     ["@comment.error"] = { fg = p.abyss1, bg = p.reef3 },
     ["@comment.warning"] = { fg = p.abyss1, bg = p.reef4 },
     ["@comment.todo"] = { fg = p.abyss1, bg = p.reef4 },
