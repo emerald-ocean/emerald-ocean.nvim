@@ -139,6 +139,7 @@ local function treesitter(p)
     ["@constant.go"] = { fg = p.biolume3 },
     ["@constant.java"] = { fg = p.biolume3 },
     ["@constant.rust"] = { fg = p.biolume3 },
+    ["@constant.zig"] = { fg = p.biolume3 },
     ["@constant.builtin"] = { fg = p.foam5 },
     ["@constant.macro"] = { fg = p.anemone4 },
 
@@ -164,12 +165,14 @@ local function treesitter(p)
     ["@boolean.tsx"] = { fg = p.emerald4 },
     ["@boolean.java"] = { fg = p.emerald4 },
     ["@boolean.rust"] = { fg = p.emerald4 },
+    ["@boolean.zig"] = { fg = p.emerald4 },
     ["@boolean.go"] = { fg = p.emerald4 },
     ["@constant.builtin.go"] = { fg = p.emerald4 },
     ["@constant.builtin.javascript"] = { fg = p.emerald4 },
     ["@constant.builtin.typescript"] = { fg = p.emerald4 },
     ["@constant.builtin.tsx"] = { fg = p.emerald4 },
     ["@constant.builtin.java"] = { fg = p.emerald4 },
+    ["@constant.builtin.zig"] = { fg = p.emerald4 },
     ["@number"] = { fg = p.foam5 },
     ["@number.float"] = { fg = p.foam5 },
 

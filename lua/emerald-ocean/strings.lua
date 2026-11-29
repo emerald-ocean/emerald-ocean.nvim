@@ -1,6 +1,7 @@
 -- Colours parts of strings that tree-sitter and language servers see as plain string text: the
--- quotes inside Go struct tags (`json:"name"`) and route placeholders in JavaScript and TypeScript
--- and Go paths (/:id, /$id, /$(id), /{id}), coloured like ${} interpolation. They are marked with extmarks.
+-- quotes inside Go struct tags (`json:"name"`), Zig format placeholders, and route placeholders in
+-- JavaScript, TypeScript and Go paths (/:id, /$id, /$(id), /{id}), coloured like ${}
+-- interpolation. They are marked with extmarks.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("emerald-ocean.strings")
@@ -12,6 +13,17 @@ local function struct_tag_quotes(text)
   for open, close in text:gmatch('[^%s:"`]+:()"[^"]*()"') do
     table.insert(marks, { open, open, "@string.quote.go" })
     table.insert(marks, { close, close, "@string.quote.go" })
+  end
+  return marks
+end
+
+-- Zig format placeholders ({s}, {d}, {any}, {d:.2}), coloured like format verbs elsewhere.
+local function zig_placeholders(text)
+  local marks = {}
+  for open, close in text:gmatch('(){[^{}%s"]*}()') do
+    if text:sub(open - 1, open - 1) ~= "{" then
+      table.insert(marks, { open, close - 1, "@character.printf" })
+    end
   end
   return marks
 end
@@ -53,6 +65,7 @@ local rules = {
     { query = "(field_declaration tag: (raw_string_literal) @text)", scan = struct_tag_quotes },
     { query = "[(interpreted_string_literal) (raw_string_literal)] @text", scan = route_placeholders },
   },
+  zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
   typescript = ecma,
   tsx = ecma,
@@ -106,7 +119,14 @@ local function attach(buf)
   update(buf)
 end
 
-local filetypes = { "go", "javascript", "javascriptreact", "typescript", "typescriptreact" }
+local filetypes = {
+  "go",
+  "javascript",
+  "javascriptreact",
+  "typescript",
+  "typescriptreact",
+  "zig",
+}
 
 function M.setup()
   vim.api.nvim_clear_autocmds({ group = group })

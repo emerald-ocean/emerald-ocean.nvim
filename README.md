@@ -26,7 +26,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 ## Supported
 
 - Tree-sitter captures, including white struct field declarations in Go
-- Inside strings and comments: JSON in JavaScript and TypeScript strings, format verbs (`%s`), route placeholders (`/:id`, `/$id`, `/$(id)`, `/{id}`) in JavaScript, TypeScript and Go, Go struct tag quotes, and JSDoc and Javadoc tags. JSON, format verbs and doc tags need their parsers (`:TSInstall json printf jsdoc javadoc`)
+- Inside strings and comments: JSON in JavaScript and TypeScript strings, format verbs (`%s`), route placeholders (`/:id`, `/$id`, `/$(id)`, `/{id}`) in JavaScript, TypeScript and Go, Go struct tag quotes, JSDoc and Javadoc tags, and Zig format placeholders (`{s}`). JSON, format verbs and doc tags need their parsers (`:TSInstall json printf jsdoc javadoc`)
 - LSP semantic tokens
 - Diagnostics
 - [blink.cmp](https://github.com/saghen/blink.cmp)
@@ -39,6 +39,14 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 - [trouble.nvim](https://github.com/folke/trouble.nvim)
 - [which-key.nvim](https://github.com/folke/which-key.nvim)
 - Plugins that derive their colours from the colorscheme (bufferline, oil, precognition, nvim-dap-virtual-text) pick it up automatically
+
+## Language servers
+
+Semantic tokens from gopls, rust-analyzer, zls and jdtls are coloured like in [emerald-ocean-vscode](https://github.com/emerald-ocean/emerald-ocean-vscode), constants glowing in all four: Go `const`, Rust `const` and `static`, Java `static final` fields and Zig container-level `const` values. For Zig, ask zls for partial tokens, as VS Code's Zig extension does: with full tokens, zls sends most names as plain variables and hides what tree-sitter knows.
+
+```lua
+vim.lsp.config("zls", { settings = { zls = { semantic_tokens = "partial" } } })
+```
 
 ## Yank flash
 
