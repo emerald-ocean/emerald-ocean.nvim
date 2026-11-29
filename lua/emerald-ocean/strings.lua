@@ -1,9 +1,9 @@
 -- Colours parts of strings that tree-sitter and language servers see as plain string text: the
 -- quotes inside Go struct tags (`json:"name"`), the quotes of single-quoted shell strings (one
 -- tree-sitter token, so a capture would hide the printf and trap injections inside), escapes in
--- shell strings, Zig format placeholders, GitHub Actions expressions in YAML, and route
--- placeholders in JavaScript, TypeScript and Go paths (/:id, /$id, /$(id), /{id}), coloured like
--- ${} interpolation. They are marked with extmarks.
+-- shell strings, Zig format placeholders, GitHub Actions expressions in YAML, closing TOML triple
+-- quotes, and route placeholders in JavaScript, TypeScript and Go paths (/:id, /$id, /$(id),
+-- /{id}), coloured like ${} interpolation. They are marked with extmarks.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("emerald-ocean.strings")
@@ -95,6 +95,15 @@ local function github_expressions(text)
   return marks
 end
 
+-- TOML multi-line strings: tree-sitter has a node for the opening """ or ''' but not the closing one.
+local function closing_triple_quote(text)
+  local open = text:sub(1, 3)
+  if (open == '"""' or open == "'''") and #text >= 6 then
+    return { { #text - 2, #text, "@string.quote" } }
+  end
+  return {}
+end
+
 local function ansi_c_string(text)
   return vim.list_extend(quote_ends(text), ansi_c(text:sub(1, -2)))
 end
@@ -148,6 +157,7 @@ local rules = {
   },
   bash = shell,
   zsh = zsh,
+  toml = { { query = "(string) @text", scan = closing_triple_quote } },
   yaml = { { query = "[(string_scalar) (double_quote_scalar) (block_scalar)] @text", scan = github_expressions } },
   zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
@@ -214,6 +224,7 @@ local filetypes = {
   "typescriptreact",
   "zig",
   "yaml",
+  "toml",
 }
 
 function M.setup()
