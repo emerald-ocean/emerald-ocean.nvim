@@ -136,6 +136,7 @@ local function treesitter(p)
 
     ["@constant"] = { fg = p.foam5 },
     ["@constant.go"] = { fg = p.biolume3 },
+    ["@constant.java"] = { fg = p.biolume3 },
     ["@constant.builtin"] = { fg = p.foam5 },
     ["@constant.macro"] = { fg = p.anemone4 },
 
@@ -159,11 +160,13 @@ local function treesitter(p)
     ["@boolean.javascript"] = { fg = p.emerald4 },
     ["@boolean.typescript"] = { fg = p.emerald4 },
     ["@boolean.tsx"] = { fg = p.emerald4 },
+    ["@boolean.java"] = { fg = p.emerald4 },
     ["@boolean.go"] = { fg = p.emerald4 },
     ["@constant.builtin.go"] = { fg = p.emerald4 },
     ["@constant.builtin.javascript"] = { fg = p.emerald4 },
     ["@constant.builtin.typescript"] = { fg = p.emerald4 },
     ["@constant.builtin.tsx"] = { fg = p.emerald4 },
+    ["@constant.builtin.java"] = { fg = p.emerald4 },
     ["@number"] = { fg = p.foam5 },
     ["@number.float"] = { fg = p.foam5 },
 
@@ -251,6 +254,10 @@ local function lsp(p)
     ["@lsp.type.method"] = { link = "@function.method" },
     ["@lsp.type.macro"] = { link = "@function.macro" },
     ["@lsp.type.decorator"] = { link = "@attribute" },
+    ["@lsp.type.modifier"] = { link = "@keyword.modifier" },
+    ["@lsp.type.annotationMember"] = { link = "@function.method" },
+    ["@lsp.mod.documentation.java"] = { link = "@comment.tag.name" },
+    ["@lsp.typemod.keyword.documentation.java"] = { link = "@comment.tag" },
     ["@lsp.type.keyword"] = {},
     ["@lsp.type.comment"] = { link = "@comment" },
     ["@lsp.type.string"] = {},

@@ -1,6 +1,7 @@
 -- Colours semantic tokens by a combination of modifiers, which highlight groups cannot express.
 -- Constants glow (biolume3), each by its server's notion of a constant: gopls readonly variables
--- except builtins (nil, true, iota stay emerald like other languages' literals).
+-- except builtins (nil, true, iota stay emerald like other languages' literals), and jdtls `static
+-- final` fields.
 local M = {}
 
 local group = vim.api.nvim_create_augroup("emerald-ocean.tokens", { clear = true })
@@ -8,6 +9,9 @@ local group = vim.api.nvim_create_augroup("emerald-ocean.tokens", { clear = true
 local constant = {
   go = function(t)
     return t.type == "variable" and t.modifiers.readonly and not t.modifiers.defaultLibrary
+  end,
+  java = function(t)
+    return t.type == "property" and t.modifiers.readonly and t.modifiers.static
   end,
 }
 
