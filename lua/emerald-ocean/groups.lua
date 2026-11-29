@@ -161,6 +161,9 @@ local function treesitter(p)
     ["@boolean.tsx"] = { fg = p.emerald4 },
     ["@boolean.go"] = { fg = p.emerald4 },
     ["@constant.builtin.go"] = { fg = p.emerald4 },
+    ["@constant.builtin.javascript"] = { fg = p.emerald4 },
+    ["@constant.builtin.typescript"] = { fg = p.emerald4 },
+    ["@constant.builtin.tsx"] = { fg = p.emerald4 },
     ["@number"] = { fg = p.foam5 },
     ["@number.float"] = { fg = p.foam5 },
 
@@ -194,6 +197,9 @@ local function treesitter(p)
 
     ["@comment"] = { fg = p.lagoon3, italic = true },
     ["@comment.documentation"] = { fg = p.lagoon3, italic = true },
+    ["@comment.tag"] = { fg = p.anemone4 },
+    ["@comment.tag.bracket"] = { fg = p.emerald4 },
+    ["@comment.tag.name"] = { fg = p.sea4 },
     ["@comment.error"] = { fg = p.abyss1, bg = p.reef3 },
     ["@comment.warning"] = { fg = p.abyss1, bg = p.reef4 },
     ["@comment.todo"] = { fg = p.abyss1, bg = p.reef4 },

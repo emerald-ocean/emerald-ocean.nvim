@@ -1,20 +1,17 @@
 ;; extends
 
-((tag_name) @punctuation.bracket
+; Doc comment tags like annotations, the names they introduce like variables.
+((tag_name) @comment.tag
   (#set! priority 105))
-
-((tag_name) @keyword.declaration
-  (#offset! @keyword.declaration 0 1 0 0)
-  (#set! priority 106))
 
 ([
   "{"
   "}"
-] @punctuation.bracket
+] @comment.tag.bracket
   (#set! priority 105))
 
-((type) @type
-  (#set! priority 105))
-
-((identifier) @variable
+([
+  (type)
+  (identifier)
+] @comment.tag.name
   (#set! priority 105))
