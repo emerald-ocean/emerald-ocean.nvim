@@ -2,8 +2,8 @@
 -- quotes inside Go struct tags (`json:"name"`), the quotes of single-quoted shell strings (one
 -- tree-sitter token, so a capture would hide the printf and trap injections inside), escapes in
 -- shell strings, Zig format placeholders, GitHub Actions expressions in YAML, closing TOML triple
--- quotes, and route placeholders in JavaScript, TypeScript and Go paths (/:id, /$id, /$(id),
--- /{id}), coloured like ${} interpolation. They are marked with extmarks.
+-- quotes, HTML comment markers, and route placeholders in JavaScript, TypeScript and Go paths
+-- (/:id, /$id, /$(id), /{id}), coloured like ${} interpolation. They are marked with extmarks.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("emerald-ocean.strings")
@@ -104,6 +104,16 @@ local function closing_triple_quote(text)
   return {}
 end
 
+-- HTML comment markers (<!-- -->), which tree-sitter keeps inside the comment.
+local function comment_markers(text)
+  local marks = {}
+  for open, close in text:gmatch("()<!%-%-.-()%-%->") do
+    table.insert(marks, { open, open + 3, "@comment.delimiter" })
+    table.insert(marks, { close, close + 2, "@comment.delimiter" })
+  end
+  return marks
+end
+
 local function ansi_c_string(text)
   return vim.list_extend(quote_ends(text), ansi_c(text:sub(1, -2)))
 end
@@ -159,6 +169,8 @@ local rules = {
   zsh = zsh,
   toml = { { query = "(string) @text", scan = closing_triple_quote } },
   yaml = { { query = "[(string_scalar) (double_quote_scalar) (block_scalar)] @text", scan = github_expressions } },
+  html = { { query = "(comment) @text", scan = comment_markers } },
+  markdown = { { query = "(html_block) @text", scan = comment_markers } },
   zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
   typescript = ecma,
@@ -225,6 +237,8 @@ local filetypes = {
   "zig",
   "yaml",
   "toml",
+  "html",
+  "markdown",
 }
 
 function M.setup()

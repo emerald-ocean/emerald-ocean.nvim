@@ -219,6 +219,7 @@ local function treesitter(p)
 
     ["@comment"] = { fg = p.lagoon3, italic = true },
     ["@comment.documentation"] = { fg = p.lagoon3, italic = true },
+    ["@comment.delimiter"] = { fg = p.emerald3 },
     ["@comment.tag"] = { fg = p.anemone4 },
     ["@comment.tag.bracket"] = { fg = p.emerald4 },
     ["@comment.tag.name"] = { fg = p.sea4 },
@@ -228,7 +229,10 @@ local function treesitter(p)
     ["@comment.note"] = { fg = p.abyss1, bg = p.sea5 },
 
     ["@markup.heading"] = { fg = p.emerald4, bold = true },
-    ["@markup.strong"] = { bold = true },
+    ["@markup.text"] = { fg = p.foam5 },
+    ["@markup.heading.setext"] = { fg = p.emerald3, bold = true },
+    ["@markup.text.setext"] = { fg = p.foam5, nocombine = true },
+    ["@markup.strong"] = { fg = p.reef4, bold = true },
     ["@markup.italic"] = { italic = true },
     ["@markup.strikethrough"] = { strikethrough = true },
     ["@markup.underline"] = { underline = true },
@@ -241,7 +245,8 @@ local function treesitter(p)
     ["@markup.raw.block"] = { fg = p.foam4 },
     ["@markup.list"] = { fg = p.emerald4 },
     ["@markup.list.checked"] = { fg = p.emerald4 },
-    ["@markup.list.unchecked"] = { fg = p.foam2 },
+    ["@markup.list.checked.mark"] = { fg = p.lagoon4 },
+    ["@markup.list.unchecked"] = { fg = p.emerald4 },
 
     ["@diff.plus"] = { fg = p.emerald4 },
     ["@diff.minus"] = { fg = p.reef3 },
@@ -253,6 +258,7 @@ local function treesitter(p)
     ["@tag.builtin"] = { fg = p.emerald4 },
     ["@tag.attribute"] = { fg = p.sea5 },
     ["@tag.delimiter"] = { fg = p.foam3 },
+    ["@tag.delimiter.html"] = { fg = p.emerald4 },
   }
 end
 
