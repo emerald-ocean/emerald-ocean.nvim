@@ -110,12 +110,18 @@ local shell = {
   { query = "(ansi_c_string) @text", scan = ansi_c_string },
   { query = "(string_content) @text", scan = double_quoted },
 }
+-- zsh gives the quotes of single-quoted strings their own nodes.
+local zsh = {
+  { query = "(ansi_c_string) @text", scan = ansi_c_string },
+  { query = "(string_content) @text", scan = double_quoted },
+}
 local rules = {
   go = {
     { query = "(field_declaration tag: (raw_string_literal) @text)", scan = struct_tag_quotes },
     { query = "[(interpreted_string_literal) (raw_string_literal)] @text", scan = route_placeholders },
   },
   bash = shell,
+  zsh = zsh,
   zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
   typescript = ecma,
@@ -174,6 +180,7 @@ local filetypes = {
   "go",
   "sh",
   "bash",
+  "zsh",
   "javascript",
   "javascriptreact",
   "typescript",
