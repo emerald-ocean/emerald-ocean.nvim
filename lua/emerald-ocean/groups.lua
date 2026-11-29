@@ -159,6 +159,8 @@ local function treesitter(p)
     ["@boolean.javascript"] = { fg = p.emerald4 },
     ["@boolean.typescript"] = { fg = p.emerald4 },
     ["@boolean.tsx"] = { fg = p.emerald4 },
+    ["@boolean.go"] = { fg = p.emerald4 },
+    ["@constant.builtin.go"] = { fg = p.emerald4 },
     ["@number"] = { fg = p.foam5 },
     ["@number.float"] = { fg = p.foam5 },
 
@@ -252,8 +254,8 @@ local function lsp(p)
     ["@lsp.typemod.type.defaultLibrary"] = { link = "@type.builtin" },
     ["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
     ["@lsp.typemod.variable.readonly"] = { link = "@constant" },
-    ["@lsp.typemod.variable.readonly.go"] = { fg = p.biolume3 },
-    ["@lsp.typemod.variable.defaultLibrary.go"] = { fg = p.foam5 },
+    ["@lsp.typemod.variable.readonly.go"] = { fg = p.emerald4 },
+    ["@lsp.typemod.variable.defaultLibrary.go"] = { fg = p.emerald4 },
     ["@lsp.typemod.property.definition"] = { link = "@variable.member.definition" },
 
     LspReferenceText = { bg = p.biolume2 },

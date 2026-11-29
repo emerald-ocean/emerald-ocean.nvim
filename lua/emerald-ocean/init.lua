@@ -35,6 +35,7 @@ function M.load()
   end
 
   require("emerald-ocean.strings").setup()
+  require("emerald-ocean.tokens").setup()
 end
 
 return M
