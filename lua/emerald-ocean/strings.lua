@@ -1,9 +1,9 @@
 -- Colours parts of strings that tree-sitter and language servers see as plain string text: the
 -- quotes inside Go struct tags (`json:"name"`), the quotes of single-quoted shell strings (one
 -- tree-sitter token, so a capture would hide the printf and trap injections inside), escapes in
--- shell strings, Zig format placeholders, and route placeholders in JavaScript, TypeScript and Go
--- paths (/:id, /$id, /$(id), /{id}), coloured like ${} interpolation. They are marked with
--- extmarks.
+-- shell strings, Zig format placeholders, GitHub Actions expressions in YAML, and route
+-- placeholders in JavaScript, TypeScript and Go paths (/:id, /$id, /$(id), /{id}), coloured like
+-- ${} interpolation. They are marked with extmarks.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("emerald-ocean.strings")
@@ -69,6 +69,32 @@ local function zig_placeholders(text)
   return marks
 end
 
+-- GitHub Actions expressions (${{ env.NAME }}): interpolation markers, names like variables.
+local function github_expressions(text)
+  local marks = {}
+  for open, close in text:gmatch("()%${{.-()}}") do
+    table.insert(marks, { open, open + 2, "@string.special" })
+    local i = open + 3
+    while i < close do
+      local quoted = text:match("^'[^']*'", i)
+      local name = text:match("^[%a_][%w_-]*", i)
+      local other = text:match("^[^%w_%s']+", i)
+      local part = quoted or name or other
+      if part then
+        table.insert(
+          marks,
+          { i, i + #part - 1, quoted and "@string" or name and "@variable.github" or "@punctuation.delimiter" }
+        )
+        i = i + #part
+      else
+        i = i + 1
+      end
+    end
+    table.insert(marks, { close, close + 1, "@string.special" })
+  end
+  return marks
+end
+
 local function ansi_c_string(text)
   return vim.list_extend(quote_ends(text), ansi_c(text:sub(1, -2)))
 end
@@ -122,6 +148,7 @@ local rules = {
   },
   bash = shell,
   zsh = zsh,
+  yaml = { { query = "[(string_scalar) (double_quote_scalar) (block_scalar)] @text", scan = github_expressions } },
   zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
   typescript = ecma,
@@ -186,6 +213,7 @@ local filetypes = {
   "typescript",
   "typescriptreact",
   "zig",
+  "yaml",
 }
 
 function M.setup()
