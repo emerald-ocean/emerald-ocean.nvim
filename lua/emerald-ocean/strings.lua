@@ -1,7 +1,9 @@
 -- Colours parts of strings that tree-sitter and language servers see as plain string text: the
--- quotes inside Go struct tags (`json:"name"`), Zig format placeholders, and route placeholders in
--- JavaScript, TypeScript and Go paths (/:id, /$id, /$(id), /{id}), coloured like ${}
--- interpolation. They are marked with extmarks.
+-- quotes inside Go struct tags (`json:"name"`), the quotes of single-quoted shell strings (one
+-- tree-sitter token, so a capture would hide the printf and trap injections inside), escapes in
+-- shell strings, Zig format placeholders, and route placeholders in JavaScript, TypeScript and Go
+-- paths (/:id, /$id, /$(id), /{id}), coloured like ${} interpolation. They are marked with
+-- extmarks.
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("emerald-ocean.strings")
@@ -17,6 +19,45 @@ local function struct_tag_quotes(text)
   return marks
 end
 
+local function quote_ends(text)
+  local open = text:sub(1, 1) == "$" and 2 or 1
+  return { { 1, open, "@string.quote" }, { #text, #text, "@string.quote" } }
+end
+
+-- Escapes in shell strings, which tree-sitter keeps inside the string text. len(text, i) gives the
+-- length of the escape starting with the backslash at i, or nil when it is not one.
+local function escapes(len)
+  return function(text)
+    local marks = {}
+    local i = text:find("\\", 1, true)
+    while i do
+      local n = len(text, i)
+      if n then
+        table.insert(marks, { i, i + n - 1, "@string.escape" })
+      end
+      i = text:find("\\", i + (n or 1), true)
+    end
+    return marks
+  end
+end
+
+-- In double quotes, a backslash only escapes \ " $ and `.
+local double_quoted = escapes(function(text, i)
+  return text:sub(i + 1, i + 1):match('[\\"$`]') and 2
+end)
+
+-- In $'...': \n and the like, \xHH, \uHHHH, \UHHHHHHHH, \nnn and \cX.
+local ansi_c = escapes(function(text, i)
+  local rest = text:sub(i + 1)
+  local m = rest:match("^x%x%x?")
+    or rest:match("^u%x%x?%x?%x?")
+    or rest:match("^U%x%x?%x?%x?%x?%x?%x?%x?")
+    or rest:match("^[0-7][0-7]?[0-7]?")
+    or rest:match("^c.")
+    or rest:match("^.")
+  return m and #m + 1
+end)
+
 -- Zig format placeholders ({s}, {d}, {any}, {d:.2}), coloured like format verbs elsewhere.
 local function zig_placeholders(text)
   local marks = {}
@@ -26,6 +67,10 @@ local function zig_placeholders(text)
     end
   end
   return marks
+end
+
+local function ansi_c_string(text)
+  return vim.list_extend(quote_ends(text), ansi_c(text:sub(1, -2)))
 end
 
 local function route_placeholders(text)
@@ -60,11 +105,17 @@ local function route_placeholders(text)
 end
 
 local ecma = { { query = "(string_fragment) @text", scan = route_placeholders } }
+local shell = {
+  { query = "(raw_string) @text", scan = quote_ends },
+  { query = "(ansi_c_string) @text", scan = ansi_c_string },
+  { query = "(string_content) @text", scan = double_quoted },
+}
 local rules = {
   go = {
     { query = "(field_declaration tag: (raw_string_literal) @text)", scan = struct_tag_quotes },
     { query = "[(interpreted_string_literal) (raw_string_literal)] @text", scan = route_placeholders },
   },
+  bash = shell,
   zig = { { query = "(string (string_content) @text)", scan = zig_placeholders } },
   javascript = ecma,
   typescript = ecma,
@@ -121,6 +172,8 @@ end
 
 local filetypes = {
   "go",
+  "sh",
+  "bash",
   "javascript",
   "javascriptreact",
   "typescript",
