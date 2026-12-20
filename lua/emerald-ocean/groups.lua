@@ -27,7 +27,7 @@ local function editor(p)
     CurSearch = { fg = p.abyss1, bg = p.emerald4 },
     IncSearch = { fg = p.abyss1, bg = p.emerald4 },
     Substitute = { fg = p.abyss1, bg = p.emerald4 },
-    MatchParen = { fg = p.biolume3, bg = p.biolume2, bold = true },
+    MatchParen = { fg = p.emerald5, bg = p.emerald2, bold = true },
 
     Pmenu = { fg = p.foam4, bg = p.abyss4 },
     PmenuSel = { fg = p.foam5, bg = p.abyss5 },
