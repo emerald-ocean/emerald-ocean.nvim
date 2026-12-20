@@ -1,0 +1,28 @@
+local p = require("emerald-ocean.palette")
+
+return {
+  fill = { fg = p.foam2 },
+  background = { fg = p.foam2 },
+  buffer_visible = { fg = p.foam4 },
+  buffer_selected = { fg = p.foam5, bold = true, italic = false },
+  numbers = { fg = p.foam2 },
+  numbers_visible = { fg = p.foam4 },
+  numbers_selected = { fg = p.foam5, bold = true, italic = false },
+  close_button = { fg = p.foam1 },
+  close_button_visible = { fg = p.foam2 },
+  close_button_selected = { fg = p.foam4 },
+  duplicate = { fg = p.foam1, italic = true },
+  duplicate_visible = { fg = p.foam1, italic = true },
+  duplicate_selected = { fg = p.foam2, italic = true },
+  indicator_selected = { fg = p.emerald4, italic = false },
+  modified = { fg = p.kelp4 },
+  modified_visible = { fg = p.kelp4 },
+  modified_selected = { fg = p.kelp4 },
+  tab = { fg = p.foam2 },
+  tab_selected = { fg = p.emerald4, bold = true },
+  tab_close = { fg = p.foam1 },
+  trunc_marker = { fg = p.foam2 },
+  pick = { fg = p.sea5, bold = true, italic = false },
+  pick_visible = { fg = p.sea5, bold = true, italic = false },
+  pick_selected = { fg = p.sea5, bold = true, italic = false },
+}

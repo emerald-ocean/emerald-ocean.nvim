@@ -30,6 +30,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 - LSP semantic tokens
 - Diagnostics
 - [blink.cmp](https://github.com/saghen/blink.cmp)
+- [bufferline.nvim](https://github.com/akinsho/bufferline.nvim): `highlights = require("emerald-ocean.bufferline")`
 - [flash.nvim](https://github.com/folke/flash.nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim): `options = { theme = "emerald-ocean" }`
@@ -38,7 +39,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [trouble.nvim](https://github.com/folke/trouble.nvim)
 - [which-key.nvim](https://github.com/folke/which-key.nvim)
-- Plugins that derive their colours from the colorscheme (bufferline, oil, precognition, nvim-dap-virtual-text) pick it up automatically
+- Plugins that derive their colours from the colorscheme (oil, precognition, nvim-dap-virtual-text) pick it up automatically
 
 ## Language servers
 
